@@ -2,7 +2,8 @@ import type { Cheerio, CheerioAPI } from 'cheerio';
 import type { AnyNode } from 'domhandler';
 
 /**
- * Converts an <svg/> element to a <symbol/>.
+ * Move the contents of a source `<svg>` into a new `<symbol>` with the supplied
+ * ID.
  */
 const svgToSymbol = (id: string, child: CheerioAPI): Cheerio<AnyNode> => {
   const svgElem = child.root().children('svg');

@@ -10,6 +10,10 @@ const TEMPLATE_DOCTYPE =
   '<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" ' +
   '"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">';
 
+/**
+ * Serialize a cloned document so one-off root attributes and runtime flags do
+ * not mutate the store.
+ */
 export const serializeSvg = (element: CheerioAPI, options: ResolvedSVGStoreOptions) => {
   const clone = loadXml(element.xml());
   const svg = clone(SELECTOR_SVG);

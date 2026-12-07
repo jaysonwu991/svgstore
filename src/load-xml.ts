@@ -1,9 +1,9 @@
-/**
- * Utility method to create an XML document object with a jQuery-like
- * interface for node manipulation.
- */
 import { load, type CheerioAPI } from 'cheerio';
 
+/**
+ * Parse SVG markup into a Cheerio document with XML, rather than HTML,
+ * semantics.
+ */
 const loadXml = (text: string): CheerioAPI =>
   load(text, {
     xmlMode: true,

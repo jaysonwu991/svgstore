@@ -3,12 +3,14 @@ import type { Element } from 'domhandler';
 
 import getSvgRect from './get-svg-rect';
 
+/** A validated fragment view and the dimensions needed to render it. */
 export interface FragmentPlan {
   id: string;
   width: number;
   height: number;
 }
 
+/** Inputs needed to validate and size one fragment view. */
 interface FragmentPlanOptions {
   inputId: string;
   svg: string;
@@ -17,6 +19,10 @@ interface FragmentPlanOptions {
   usedIds: ReadonlySet<string>;
 }
 
+/**
+ * Validate a fragment identifier and measure its source SVG without changing
+ * the store.
+ */
 export const createFragmentPlan = ({
   inputId,
   svg,
@@ -39,6 +45,10 @@ export const createFragmentPlan = ({
   return { id, ...getSvgRect(svg) };
 };
 
+/**
+ * Append a view and use pair to the sprite and return the next vertical
+ * stacking offset.
+ */
 export const appendFragment = (
   document: CheerioAPI,
   parentSvg: Cheerio<Element>,

@@ -2,8 +2,10 @@ import type { Cheerio } from 'cheerio';
 import type { AnyNode } from 'domhandler';
 
 /**
- * Utility to remove specific attributes from all
- * child nodes of a given node.
+ * Remove one or more attributes from all descendants of a node.
+ *
+ * `true` is shorthand for removing only `style`. `false` and an empty array
+ * leave the document unchanged.
  */
 const removeAttributes = (el: Cheerio<AnyNode>, attrs: string[] | boolean) => {
   const attributesToRemove = attrs === true ? ['style'] : attrs;
