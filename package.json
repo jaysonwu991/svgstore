@@ -1,6 +1,6 @@
 {
   "name": "@jayson991/svgstore",
-  "version": "1.0.0",
+  "version": "0.0.0",
   "description": "Combines multiple SVG files into one sprite.",
   "keywords": [
     "concat",
