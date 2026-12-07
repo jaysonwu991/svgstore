@@ -171,6 +171,14 @@ pnpm run test:package  # Verify the built package entrypoints
 pnpm run example       # Rebuild the example sprite
 ```
 
+## Releases
+
+Draft releases are maintained from conventional-commit pull requests merged
+into `main`. Release Drafter determines the next semantic version, groups
+changes in the draft, and applies matching type labels to incoming pull
+requests. Publishing a draft release creates its `v*` tag, which starts the npm
+trusted-publishing workflow.
+
 ## License
 
 [MIT](./LICENSE)

@@ -1,0 +1,164 @@
+# Release Drafter maintains one draft for the next npm package release. The
+# draft is refreshed whenever a pull request merges into main, and publishing
+# the draft creates a v* tag that the npm trusted-publishing workflow consumes.
+#
+# Categories match conventional-commit titles directly and also accept labels
+# derived by the autolabeler, so release notes remain organized whether a pull
+# request was labeled manually or automatically.
+
+name-template: 'SVGStore v$RESOLVED_VERSION'
+tag-template: 'v$RESOLVED_VERSION'
+tag-prefix: 'v'
+change-template: '- $TITLE (#$NUMBER) by @$AUTHOR'
+change-title-escapes: '\<*_&'
+category-template: '### $TITLE'
+sort-by: merged_at
+sort-direction: descending
+
+replacers:
+  - target: change-title
+    search: '/^(?:feat|fix|perf|refactor|docs|test|ci|build|chore)(?:\([^)]*\))?!?: (.*)$/'
+    replace: '\u$1'
+
+categories:
+  - type: 'pre-exclude'
+    when:
+      labels:
+        - 'skip-changelog'
+        - 'duplicate'
+        - 'invalid'
+        - 'question'
+        - 'wontfix'
+
+  - title: '⚠️ Breaking Changes'
+    semver-increment: 'major'
+    collapse-after: 3
+    when:
+      - conventional:
+          breaking: true
+      - label: 'breaking'
+
+  - title: '🚀 Features'
+    semver-increment: 'minor'
+    when:
+      - conventional:
+          type: 'feat'
+      - labels:
+          - 'enhancement'
+          - 'feat'
+          - 'feature'
+
+  - title: '🐛 Bug Fixes'
+    when:
+      - conventional:
+          type: 'fix'
+      - labels:
+          - 'bug'
+          - 'fix'
+          - 'bugfix'
+
+  - title: '⚡ Performance'
+    when:
+      - conventional:
+          type: 'perf'
+      - label: 'performance'
+
+  - title: '📚 Documentation'
+    when:
+      - conventional:
+          type: 'docs'
+      - label: 'documentation'
+
+  - title: '♻️ Refactoring'
+    when:
+      - conventional:
+          type: 'refactor'
+      - label: 'refactor'
+
+  - title: '🧪 Tests'
+    collapse-after: 5
+    when:
+      - conventional:
+          type: 'test'
+      - label: 'test'
+
+  - title: '🏗️ Build & CI'
+    collapse-after: 5
+    when:
+      - conventional:
+          types:
+            - 'ci'
+            - 'build'
+      - label: 'ci'
+
+  - title: '📦 Dependencies'
+    collapse-after: 5
+    when:
+      labels:
+        - 'dependencies'
+        - 'deps'
+
+  - title: '🧰 Maintenance'
+    collapse-after: 5
+    when:
+      - conventional:
+          type: 'chore'
+      - label: 'chore'
+
+  - title: '🧩 Other Changes'
+
+autolabeler:
+  - label: 'breaking'
+    title:
+      - '/!:/'
+      - '/BREAKING[ -]CHANGE/i'
+  - label: 'enhancement'
+    title:
+      - '/^feat(\(.+?\))?!?:/i'
+    branch:
+      - '/^feat(ure)?[/-]/'
+  - label: 'bug'
+    title:
+      - '/^fix(\(.+?\))?!?:/i'
+    branch:
+      - '/^(fix|hotfix|bug)[/-]/'
+  - label: 'performance'
+    title:
+      - '/^perf(\(.+?\))?!?:/i'
+  - label: 'documentation'
+    title:
+      - '/^docs(\(.+?\))?!?:/i'
+  - label: 'refactor'
+    title:
+      - '/^refactor(\(.+?\))?!?:/i'
+  - label: 'test'
+    title:
+      - '/^test(\(.+?\))?!?:/i'
+  - label: 'ci'
+    title:
+      - '/^(ci|build)(\(.+?\))?!?:/i'
+  - label: 'chore'
+    title:
+      - '/^chore(\(.+?\))?!?:/i'
+  - label: 'dependencies'
+    title:
+      - '/^(deps|dependabot):/i'
+    branch:
+      - '/^dependabot[/-]/'
+
+no-changes-template: |
+  _No user-facing changes in this release._
+
+template: |
+  ## What's Changed
+
+  $CHANGES
+
+  ## Install
+
+  ```sh
+  pnpm add @jayson991/svgstore@$RESOLVED_VERSION
+  ```
+
+  See the [README](https://github.com/$OWNER/$REPOSITORY#readme) for usage,
+  supported Node.js versions, and fragment identifier requirements.
