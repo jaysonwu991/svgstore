@@ -2,6 +2,10 @@ import type { CheerioAPI } from 'cheerio';
 
 const SELECTOR_DEFS = 'defs';
 
+/**
+ * Prefix IDs on direct `<defs>` children and update `<use href>` and
+ * `fill="url(#...)"` references inside the same source document.
+ */
 const renameDefinitions = (id: string, child: CheerioAPI) => {
   const useElements = child('use').toArray();
   const fillElements = child('[fill]').toArray();

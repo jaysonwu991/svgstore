@@ -1,8 +1,11 @@
-/**
- * Sets attributes on an element, allowing values to be functions for dynamic updates.
- */
 import type { SVGAttributes } from './types';
 
+/**
+ * Apply an attribute map to an element.
+ *
+ * Functional values receive the current attribute value. The map itself is
+ * ignored when it is false, null, or otherwise not an object.
+ */
 const setAttributes = (
   el: {
     attr: {

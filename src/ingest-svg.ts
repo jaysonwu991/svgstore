@@ -10,12 +10,17 @@ import setAttributes from './set-attributes';
 import svgToSymbol from './svg-to-symbol';
 import type { ResolvedSVGStoreOptions } from './types';
 
+/** The document fragments produced while transforming one source SVG. */
 export interface IngestedSvg {
   defs: Cheerio<AnyNode>;
   symbol: Cheerio<AnyNode>;
   symbolId: string;
 }
 
+/**
+ * Transform one SVG into a symbol and separate its definitions so they can be
+ * appended to the sprite's shared `<defs>` container.
+ */
 export const ingestSvg = (
   id: string,
   file: string,

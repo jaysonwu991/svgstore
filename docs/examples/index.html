@@ -1,8 +1,9 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Example</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SVGStore sprite example</title>
     <style>
       body {
         font-family: sans-serif;
@@ -16,26 +17,20 @@
         width: 12em;
       }
     </style>
-
-    <!--
-	 ! IE and Safari need a little bit of help.
-	 ! https://jonathantneal.github.io/svg4everybody/
-	 !-->
-    <meta http-equiv="x-ua-compatible" content="ie=edge" />
-    <script src="./vendor/svg4everybody.js"></script>
-    <script>
-      svg4everybody();
-    </script>
   </head>
   <body>
-    <svg role="img"><use xlink:href="./sprites.svg#unicorn" /></svg>
-    <svg role="img"><use xlink:href="./sprites.svg#rainbow" /></svg>
+    <svg role="img" aria-label="Unicorn">
+      <use href="./sprites.svg#unicorn"></use>
+    </svg>
+    <svg role="img" aria-label="Rainbow">
+      <use href="./sprites.svg#rainbow"></use>
+    </svg>
     <br />
-    <img src="./sprites.svg#view-unicorn" alt="" />
-    <img src="./sprites.svg#view-rainbow" alt="" />
+    <img src="./sprites.svg#view-unicorn" alt="Unicorn" />
+    <img src="./sprites.svg#view-rainbow" alt="Rainbow" />
 
     <p>
-      <small>Icons by <a href="http://emojione.com/">Emoji One</a></small>
+      <small>Icons by <a href="https://emojione.com/">Emoji One</a></small>
     </p>
   </body>
 </html>
