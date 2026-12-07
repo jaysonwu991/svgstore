@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  - push
+  - pull_request
+  - workflow_dispatch
+
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Node.js ${{ matrix.node-version }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version:
+          - 26
+          - 24
+          - 22
+        os:
+          - ubuntu-latest
+          - macos-latest
+          - windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 12
+          run_install: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: |
+          pnpm i
+
+      - name: Run lint
+        run: |
+          pnpm lint
+
+      - name: Check formatting
+        run: |
+          pnpm format:check
+
+      - name: Check file sizes
+        run: |
+          pnpm check:size
+
+      - name: Run tests
+        run: |
+          pnpm test:coverage
+
+      - name: Build package
+        run: |
+          pnpm build
+
+      - name: Verify package entrypoints
+        run: |
+          pnpm test:package
