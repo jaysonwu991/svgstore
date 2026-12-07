@@ -18,7 +18,10 @@
   "homepage": "https://github.com/jaysonwu991/svgstore#readme",
   "license": "MIT",
   "author": "Jayson Wu <jaysonwu991@outlook.com>",
-  "repository": "jaysonwu991/svgstore",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jaysonwu991/svgstore.git"
+  },
   "files": [
     "lib",
     "package.json",
@@ -38,6 +41,10 @@
     },
     "./package.json": "./package.json",
     "./lib/types/index.d.ts": "./lib/types/index.d.ts"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
     "build": "vite build && vite build --mode umd && pnpm run build:types",
