@@ -9,8 +9,8 @@ CommonJS, ES module, and browser UMD builds. It is built with
 
 ## Requirements
 
-The Node.js entrypoints support Node.js `^22.12.0`, `^24.0.0`, and `>=26.0.0`.
-The UMD build can be loaded directly in a browser.
+The Node.js entrypoints support Node.js `^24.0.0` and `^26.0.0`. The UMD build
+can be loaded directly in a browser.
 
 ## Installation
 
